@@ -1,0 +1,94 @@
+{
+  "name": "siteapp-browser",
+  "productName": "SiteApp",
+  "version": "0.4.0",
+  "description": "A browser that turns websites into installable, app-like programs.",
+  "main": "src/main/main.js",
+  "author": "SiteApp",
+  "license": "MIT",
+  "private": true,
+  "bin": {
+    "siteapp": "cli/siteapp.js"
+  },
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev",
+    "launcher": "electron . --launcher",
+    "test": "node test/run.js",
+    "icons": "node build/make-icon.js",
+    "dist": "electron-builder",
+    "dist:dir": "electron-builder --dir",
+    "apk": "bash mobile/make-apk.sh release",
+    "apk:serve": "python mobile/serve-apk.py",
+    "bundle": "node build/bundle.js"
+  },
+  "devDependencies": {
+    "electron": "^38.0.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.siteapp.browser",
+    "productName": "SiteApp",
+    "copyright": "Copyright \u00a9 2026 SiteApp",
+    "directories": {
+      "output": "dist",
+      "buildResources": "assets"
+    },
+    "files": [
+      "src/**/*",
+      "cli/**/*",
+      "assets/icon*.png",
+      "package.json",
+      "!**/*.map"
+    ],
+    "extraMetadata": {
+      "main": "src/main/main.js"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "SiteApp"
+    },
+    "mac": {
+      "target": [
+        "dmg",
+        "zip"
+      ],
+      "category": "public.app-category.productivity",
+      "icon": "assets/icon.png"
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "category": "Network;WebBrowser",
+      "icon": "assets/icon.png",
+      "desktop": {
+        "entry": {
+          "StartupWMClass": "SiteApp"
+        }
+      }
+    }
+  }
+}

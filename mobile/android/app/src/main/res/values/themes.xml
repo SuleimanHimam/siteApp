@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <style name="Theme.SiteApp" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/accent</item>
+        <item name="colorOnPrimary">@android:color/white</item>
+    </style>
+
+    <!--
+      The presentation a phone gets: no title bar, no action bar, and the window
+      drawn behind the system bars so the site owns the whole screen. The bars
+      themselves are hidden at runtime and come back on a swipe.
+    -->
+    <style name="Theme.SiteApp.Immersive" parent="Theme.SiteApp">
+        <item name="android:windowLayoutInDisplayCutoutMode" tools:targetApi="o_mr1">shortEdges</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowBackground">@android:color/white</item>
+    </style>
+</resources>

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:"
+    />
+    <title>New tab</title>
+    <link rel="stylesheet" href="../shared/theme.css" />
+    <link rel="stylesheet" href="newtab.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="hero">
+        <h1>SiteApp</h1>
+        <p>Browse the web, or turn any site into a program.</p>
+        <form class="search" id="search-form">
+          <svg viewBox="0 0 24 24" class="search-icon">
+            <circle cx="11" cy="11" r="6.5" />
+            <path d="M16 16l4.5 4.5" />
+          </svg>
+          <input
+            id="search"
+            type="text"
+            spellcheck="false"
+            autocomplete="off"
+            placeholder="Search, or enter a web address"
+            aria-label="Search or enter address"
+          />
+        </form>
+      </header>
+
+      <section class="section" id="apps-section" hidden>
+        <div class="section-head">
+          <h2>Your apps</h2>
+          <button class="link" id="open-launcher">Open launcher</button>
+        </div>
+        <div class="grid" id="apps"></div>
+      </section>
+
+      <section class="section" id="bookmarks-section" hidden>
+        <div class="section-head"><h2>Bookmarks</h2></div>
+        <div class="links" id="bookmarks"></div>
+      </section>
+
+      <section class="empty" id="empty" hidden>
+        <div class="empty-art" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <rect x="3" y="5" width="13" height="10" rx="2" />
+            <rect x="9" y="11" width="12" height="9" rx="2" />
+            <path d="M13.5 17.5l4-4" />
+            <path d="M17.5 13.5h-2.6" />
+            <path d="M17.5 13.5v2.6" />
+          </svg>
+        </div>
+        <h2>No installed apps yet</h2>
+        <p>Open a site you use often, then choose <strong>Install as App</strong> in the toolbar.</p>
+      </section>
+    </main>
+    <script src="newtab.js"></script>
+  </body>
+</html>

@@ -1,0 +1,32 @@
+{
+  "name": "My Project Dashboard",
+  "short_name": "Dashboard",
+  "start_url": "http://localhost:3000",
+  "icon": "./assets/icon-512.png",
+
+  "window": {
+    "width": 1200,
+    "height": 800,
+    "resizable": true,
+    "chrome": "none"
+  },
+
+  "permissions": ["notifications", "clipboard"],
+  "offline": "stale-while-revalidate",
+  "category": "development",
+  "platforms": ["desktop"],
+
+  "network": {
+    "restrict": true,
+    "allow": ["localhost", "api.myproject.example.com", "*.cdn.example.com"]
+  },
+
+  "csp": "default-src 'self' 'unsafe-inline' http://localhost:3000; img-src 'self' data: https:",
+  "tray": false,
+
+  "dev": {
+    "liveReload": true,
+    "watch": ["./src", "./public"],
+    "openDevTools": false
+  }
+}

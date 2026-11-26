@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:"
+    />
+    <title>Install as App</title>
+    <link rel="stylesheet" href="../shared/theme.css" />
+    <link rel="stylesheet" href="install.css" />
+  </head>
+  <body class="chrome">
+    <header class="head">
+      <div class="icon-picker">
+        <img id="icon-preview" class="icon-preview" alt="" hidden />
+        <!-- Stands in when the site offers no icon, mirroring the lettermark
+             tile the installer will generate. -->
+        <div id="icon-fallback" class="icon-fallback" aria-hidden="true"></div>
+        <button class="icon-change" id="pick-icon" title="Choose a different icon">Change</button>
+      </div>
+      <div class="head-fields">
+        <label class="label" for="name">App name</label>
+        <input id="name" class="field name-field" type="text" placeholder="My App" />
+        <p class="hint" id="icon-note"></p>
+      </div>
+    </header>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-panel="general" role="tab">General</button>
+      <button class="tab" data-panel="window" role="tab">Window</button>
+      <button class="tab" data-panel="shortcuts" role="tab">Shortcuts</button>
+      <button class="tab" data-panel="privacy" role="tab">Permissions</button>
+      <button class="tab" data-panel="advanced" role="tab">Advanced</button>
+    </nav>
+
+    <main class="body scroll">
+      <!-- General -->
+      <section class="panel active" id="panel-general">
+        <div class="row">
+          <label class="label" for="start-url">Start URL</label>
+          <input id="start-url" class="field" type="text" placeholder="https://example.com" spellcheck="false" />
+          <p class="hint">The page the app opens on. Local dev servers work too — try <code>localhost:3000</code>.</p>
+        </div>
+
+        <div class="grid-2">
+          <div class="row">
+            <label class="label" for="short-name">Short name</label>
+            <input id="short-name" class="field" type="text" placeholder="Auto" />
+            <p class="hint">Shown under the icon.</p>
+          </div>
+          <div class="row">
+            <label class="label" for="category">Category</label>
+            <input id="category" class="field" type="text" list="categories" placeholder="uncategorised" />
+            <datalist id="categories">
+              <option value="productivity"></option>
+              <option value="communication"></option>
+              <option value="development"></option>
+              <option value="media"></option>
+              <option value="social"></option>
+              <option value="utilities"></option>
+              <option value="work"></option>
+            </datalist>
+            <p class="hint">Groups apps in the launcher.</p>
+          </div>
+        </div>
+
+        <!--
+          Sign-in details. Optional, and never part of the manifest: the
+          manifest is written to disk and exported, a password is not.
+        -->
+        <div class="grid-2">
+          <div class="row">
+            <label class="label" for="sign-in-user">Username</label>
+            <input id="sign-in-user" class="field" type="text" autocomplete="off" placeholder="Optional" />
+          </div>
+          <div class="row">
+            <label class="label" for="sign-in-pass">Password</label>
+            <input id="sign-in-pass" class="field" type="password" autocomplete="new-password" placeholder="Optional" />
+          </div>
+        </div>
+        <label class="check">
+          <input type="checkbox" id="sign-in-auto" checked />
+          <span>Sign in automatically when the app opens</span>
+        </label>
+        <p class="hint">
+          Filled into the site's own login form. Encrypted by Windows and kept
+          inside this app's folder — it never goes into the manifest.
+        </p>
+
+        <div class="row">
+          <label class="label" for="offline">Offline behaviour</label>
+          <select id="offline" class="field">
+            <option value="none">None — always load from the network</option>
+            <option value="cache-first">Cache first — fastest, may serve stale pages</option>
+            <option value="stale-while-revalidate">Stale while revalidate — instant, refreshes behind you</option>
+          </select>
+          <p class="hint" id="offline-hint"></p>
+        </div>
+      </section>
+
+      <!-- Window -->
+      <section class="panel" id="panel-window">
+        <div class="grid-2">
+          <div class="row">
+            <label class="label" for="width">Width</label>
+            <input id="width" class="field" type="number" min="240" max="10000" step="10" />
+          </div>
+          <div class="row">
+            <label class="label" for="height">Height</label>
+            <input id="height" class="field" type="number" min="180" max="10000" step="10" />
+          </div>
+        </div>
+
+        <div class="row">
+          <label class="label" for="chrome-mode">Window chrome</label>
+          <select id="chrome-mode" class="field">
+            <option value="none">None — just the site, like a desktop app (default)</option>
+            <option value="minimal">Minimal — slim bar with back, forward and reload</option>
+            <option value="full">Full — slim bar plus the current address</option>
+          </select>
+        </div>
+
+        <div class="grid-2">
+          <div class="row">
+            <label class="label" for="min-width">Minimum width</label>
+            <input id="min-width" class="field" type="number" min="100" max="10000" step="10" placeholder="320" />
+          </div>
+          <div class="row">
+            <label class="label" for="min-height">Minimum height</label>
+            <input id="min-height" class="field" type="number" min="100" max="10000" step="10" placeholder="240" />
+          </div>
+        </div>
+
+        <label class="check">
+          <input type="checkbox" id="resizable" checked />
+          <span><strong>Resizable</strong><em>Let the user change the window size.</em></span>
+        </label>
+
+        <label class="check">
+          <input type="checkbox" id="fullscreen" />
+          <span><strong>Start fullscreen</strong><em>Open filling the whole screen.</em></span>
+        </label>
+
+        <label class="check">
+          <input type="checkbox" id="always-on-top" />
+          <span><strong>Always on top</strong><em>Float above other windows.</em></span>
+        </label>
+
+        <label class="check">
+          <input type="checkbox" id="single-instance" checked />
+          <span><strong>One window only</strong><em>Launching again focuses the open window instead of opening a second.</em></span>
+        </label>
+
+        <label class="check">
+          <input type="checkbox" id="tray" />
+          <span><strong>Keep in system tray</strong><em>Closing the window hides it instead of quitting.</em></span>
+        </label>
+      </section>
+
+      <!-- Shortcuts -->
+      <section class="panel" id="panel-shortcuts">
+        <div class="row">
+          <label class="label" for="shortcut-label">Shortcut name</label>
+          <input id="shortcut-label" class="field" type="text" placeholder="Same as the app name" />
+          <p class="hint">What the icon is called on your desktop and in the Start Menu. The app keeps its own name.</p>
+        </div>
+
+        <label class="check">
+          <input type="checkbox" id="sc-start-menu" checked />
+          <span><strong>Start Menu entry</strong><em>Listed under SiteApp, and searchable from Start.</em></span>
+        </label>
+
+        <label class="check">
+          <input type="checkbox" id="sc-desktop" />
+          <span><strong>Desktop shortcut</strong><em>An icon on the desktop.</em></span>
+        </label>
+
+        <label class="check">
+          <input type="checkbox" id="sc-startup" />
+          <span><strong>Open when I sign in</strong><em>Starts the app automatically after you log in.</em></span>
+        </label>
+
+        <div class="row divider" id="arrow-row" hidden>
+          <label class="check">
+            <input type="checkbox" id="hide-link-arrow" />
+            <span
+              ><strong>Hide the arrow on shortcut icons</strong
+              ><em>Makes an installed app look like a program rather than a link.</em></span
+            >
+          </label>
+          <p class="hint">
+            Windows has no per-shortcut setting for this, so it applies to <strong>every</strong>
+            shortcut on this PC, and it needs administrator rights. Unticking it puts the arrow
+            back exactly as it was. Explorer only reads the setting when it starts.
+          </p>
+          <div class="inline">
+            <button class="btn" id="restart-explorer" type="button">Restart Explorer now</button>
+            <p class="hint" id="arrow-note"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Permissions -->
+      <section class="panel" id="panel-privacy">
+        <p class="panel-intro">
+          Permissions are granted per app. Anything left unchecked is denied outright — the site is
+          never asked and never prompts.
+        </p>
+        <div class="perms" id="perms"></div>
+
+        <div class="row divider">
+          <label class="check">
+            <input type="checkbox" id="restrict-network" />
+            <span
+              ><strong>Restrict network access</strong
+              ><em>Only let this app load its own domain and the hosts you list.</em></span
+            >
+          </label>
+          <div id="allow-wrap" hidden>
+            <label class="label" for="allow-list">Allowed hosts</label>
+            <textarea
+              id="allow-list"
+              class="field"
+              rows="4"
+              spellcheck="false"
+              placeholder="cdn.example.com&#10;*.example.com"
+            ></textarea>
+            <p class="hint">One host per line. <code>*.example.com</code> covers subdomains.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Advanced -->
+      <section class="panel" id="panel-advanced">
+        <div class="row">
+          <label class="label" for="csp">Content Security Policy</label>
+          <textarea id="csp" class="field" rows="3" spellcheck="false" placeholder="default-src 'self'"></textarea>
+          <p class="hint">Applied to every page the app loads, replacing the site's own policy. Leave blank to use the site's.</p>
+        </div>
+
+        <div class="row">
+          <label class="label" for="user-agent">User agent override</label>
+          <input id="user-agent" class="field" type="text" spellcheck="false" placeholder="Leave blank for the default" />
+        </div>
+
+        <div class="row divider">
+          <label class="check">
+            <input type="checkbox" id="dev-mode" />
+            <span><strong>Project mode</strong><em>For a web project you are building yourself.</em></span>
+          </label>
+
+          <div id="dev-wrap" hidden>
+            <label class="label" for="watch-paths">Watch these folders</label>
+            <div class="inline">
+              <textarea id="watch-paths" class="field" rows="2" spellcheck="false" placeholder="C:\path\to\project\src"></textarea>
+              <button class="btn" id="pick-folder" type="button">Browse…</button>
+            </div>
+            <p class="hint">The app reloads when files here change. One path per line.</p>
+
+            <label class="check">
+              <input type="checkbox" id="live-reload" checked />
+              <span><strong>Live reload</strong><em>Reload automatically on change.</em></span>
+            </label>
+            <label class="check">
+              <input type="checkbox" id="open-devtools" />
+              <span><strong>Open DevTools on launch</strong><em>Useful while debugging.</em></span>
+            </label>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <div class="messages" id="messages"></div>
+      <div class="foot-actions">
+        <button class="btn" id="cancel">Cancel</button>
+        <button class="btn btn-primary" id="submit">Install</button>
+      </div>
+    </footer>
+    <script src="install.js"></script>
+  </body>
+</html>

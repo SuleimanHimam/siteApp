@@ -1,0 +1,320 @@
+/* The install / edit dialog. */
+
+body {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+/* ---- Header: icon + name ---- */
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 22px 24px 18px;
+  background: var(--bg-raised);
+  border-bottom: 1px solid var(--border);
+  flex: 0 0 auto;
+}
+
+.icon-picker {
+  position: relative;
+  flex: 0 0 auto;
+}
+
+.icon-preview {
+  display: block;
+  width: 68px;
+  height: 68px;
+  border-radius: 16px;
+  background: var(--bg-sunken);
+  box-shadow: var(--shadow-sm);
+  object-fit: cover;
+}
+
+/* Mirrors the lettermark the icon pipeline generates for iconless sites. */
+.icon-fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 68px;
+  height: 68px;
+  border-radius: 16px;
+  font-size: 26px;
+  font-weight: 600;
+  color: #fff;
+  background: var(--bg-sunken);
+  box-shadow: var(--shadow-sm);
+}
+
+.icon-change {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 22px;
+  border-radius: 0 0 16px 16px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.62);
+  opacity: 0;
+  transition: opacity 0.12s ease;
+}
+
+.icon-picker:hover .icon-change,
+.icon-change:focus-visible {
+  opacity: 1;
+}
+
+.head-fields {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.name-field {
+  height: 38px;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+/* ---- Tabs ---- */
+
+.tabs {
+  display: flex;
+  gap: 2px;
+  padding: 0 18px;
+  background: var(--bg-raised);
+  border-bottom: 1px solid var(--border);
+  flex: 0 0 auto;
+}
+
+.tab {
+  position: relative;
+  padding: 11px 13px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-muted);
+  transition: color 0.12s ease;
+}
+
+.tab:hover {
+  color: var(--text);
+}
+
+.tab.active {
+  color: var(--accent);
+}
+
+.tab.active::after {
+  content: '';
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: -1px;
+  height: 2px;
+  border-radius: 2px 2px 0 0;
+  background: var(--accent);
+}
+
+/* ---- Panels ---- */
+
+.body {
+  flex: 1 1 auto;
+  padding: 20px 24px 24px;
+}
+
+.panel {
+  display: none;
+}
+
+.panel.active {
+  display: block;
+  animation: fade 0.14s ease;
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+}
+
+.panel-intro {
+  margin: 0 0 16px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+.row {
+  margin-bottom: 18px;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.divider {
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+}
+
+code {
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  background: var(--bg-sunken);
+}
+
+.inline {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+}
+
+.inline textarea {
+  flex: 1 1 auto;
+}
+
+/* ---- Checkbox rows ---- */
+
+.check {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  border-radius: var(--radius);
+  background: var(--bg-raised);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: border-color 0.12s ease;
+}
+
+.check:hover {
+  border-color: var(--border-strong);
+}
+
+.check input {
+  margin: 1px 0 0;
+  width: 16px;
+  height: 16px;
+  flex: 0 0 auto;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.check span {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 13px;
+}
+
+.check strong {
+  font-weight: 500;
+}
+
+.check em {
+  font-style: normal;
+  font-size: 12px;
+  color: var(--text-faint);
+  line-height: 1.45;
+}
+
+/* ---- Permission grid ---- */
+
+.perms {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.perm {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 11px;
+  border-radius: var(--radius);
+  font-size: 13px;
+  background: var(--bg-raised);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: border-color 0.12s ease, background 0.12s ease;
+}
+
+.perm:hover {
+  border-color: var(--border-strong);
+}
+
+.perm input {
+  width: 15px;
+  height: 15px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.perm.checked {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+/* Permissions with real privacy weight get a warning tint when enabled. */
+.perm.sensitive.checked {
+  border-color: var(--warning);
+  background: rgba(180, 83, 9, 0.1);
+}
+
+/* ---- Footer ---- */
+
+.foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 13px 24px;
+  background: var(--bg-raised);
+  border-top: 1px solid var(--border);
+  flex: 0 0 auto;
+}
+
+.messages {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.messages .error {
+  color: var(--danger);
+}
+
+.messages .warning {
+  color: var(--warning);
+}
+
+.messages p {
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.foot-actions {
+  display: flex;
+  gap: 8px;
+  flex: 0 0 auto;
+}
+
+@media (max-width: 560px) {
+  .grid-2,
+  .perms {
+    grid-template-columns: 1fr;
+  }
+}

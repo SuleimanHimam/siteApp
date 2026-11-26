@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data: https: http:"
+    />
+    <title>SiteApp</title>
+    <link rel="stylesheet" href="../shared/theme.css" />
+    <link rel="stylesheet" href="browser.css" />
+  </head>
+  <body class="chrome">
+    <div class="tabstrip">
+      <div class="tabs" id="tabs"></div>
+      <button class="icon-btn new-tab" id="new-tab" title="New tab (Ctrl+T)">
+        <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></svg>
+      </button>
+      <div class="strip-spacer"></div>
+      <span class="badge private-badge" id="private-badge" hidden>Private</span>
+    </div>
+
+    <div class="toolbar">
+      <button class="icon-btn" id="back" title="Back (Alt+Left)" disabled>
+        <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" /></svg>
+      </button>
+      <button class="icon-btn" id="forward" title="Forward (Alt+Right)" disabled>
+        <svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" /></svg>
+      </button>
+      <button class="icon-btn" id="reload" title="Reload (Ctrl+R)">
+        <svg viewBox="0 0 24 24" id="reload-icon">
+          <path d="M20 11a8 8 0 1 0-.6 4" />
+          <path d="M20 5v6h-6" />
+        </svg>
+      </button>
+
+      <div class="omnibox" id="omnibox">
+        <svg class="scheme" id="scheme-icon" viewBox="0 0 24 24">
+          <rect x="5" y="10.5" width="14" height="9.5" rx="2" />
+          <path d="M8.5 10.5V7.8a3.5 3.5 0 0 1 7 0v2.7" />
+        </svg>
+        <input
+          id="address"
+          class="address"
+          type="text"
+          spellcheck="false"
+          autocomplete="off"
+          placeholder="Search, or enter a web address"
+          aria-label="Address bar"
+        />
+        <button class="icon-btn small" id="bookmark" title="Bookmark this page">
+          <svg viewBox="0 0 24 24" id="bookmark-icon">
+            <path d="M12 4l2.3 4.9 5.2.7-3.8 3.7.9 5.3-4.6-2.5-4.6 2.5.9-5.3L4.5 9.6l5.2-.7z" />
+          </svg>
+        </button>
+      </div>
+
+      <button class="btn btn-primary install" id="install" disabled title="Install this site as an app">
+        <svg viewBox="0 0 24 24" class="btn-icon">
+          <path d="M12 4v10" />
+          <path d="M8 11l4 4 4-4" />
+          <path d="M5 19h14" />
+        </svg>
+        <span>Install as App</span>
+      </button>
+
+      <!-- Printing: onto paper, or into a PDF. The menu is drawn by the OS. -->
+      <button class="icon-btn" id="print" title="Print (Ctrl+P)">
+        <svg viewBox="0 0 24 24">
+          <path d="M7 9V4h10v5" />
+          <rect x="4" y="9" width="16" height="7" rx="1.5" />
+          <path d="M7 16h10v4H7z" />
+        </svg>
+      </button>
+
+      <button class="icon-btn" id="launcher" title="Program Launcher">
+        <svg viewBox="0 0 24 24">
+          <rect x="4" y="4" width="6.5" height="6.5" rx="1.6" />
+          <rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6" />
+          <rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6" />
+          <rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="suggestions scroll" id="suggestions" hidden></div>
+    <script src="browser.js"></script>
+  </body>
+</html>

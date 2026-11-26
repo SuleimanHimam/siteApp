@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  What FileProvider is allowed to hand to other apps: only the viewer's own
+  cache folder, never the app's storage or another app's data.
+-->
+<paths>
+    <cache-path name="viewer" path="viewer/" />
+</paths>

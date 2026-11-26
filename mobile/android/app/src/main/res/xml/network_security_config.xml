@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Cleartext http is allowed.
+
+  This was once restricted to loopback on the reasoning that "everything else
+  should be https", which was wrong for what this app is. A site-app runtime
+  hosts whatever the user installs, and plenty of that is a server on a LAN or
+  at a bare IP - `http://46.43.95.122:8080` - which will never have a
+  certificate. Refusing those does not make anything safer; it makes the app
+  silently blank, with no way for the user to fix it.
+
+  The desktop runtime has always allowed http for the same reason. Per-app
+  policy lives in the manifest instead, where `network.restrict` and `csp` can
+  lock an individual app down as tightly as its owner wants.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true" />
+</network-security-config>

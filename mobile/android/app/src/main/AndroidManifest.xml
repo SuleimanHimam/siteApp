@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- Requested at runtime, and only when an app's manifest asks for them. -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <!-- Home-screen shortcuts on launchers older than API 26. -->
+    <uses-permission android:name="com.android.launcher.permission.INSTALL_SHORTCUT" />
+
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <uses-feature android:name="android.hardware.location" android:required="false" />
+    <!-- Otherwise RECORD_AUDIO implies a required microphone and the Play
+         listing excludes devices without one. -->
+    <uses-feature android:name="android.hardware.microphone" android:required="false" />
+
+    <!-- So links a site-app is not allowed to open can be handed to a browser,
+         and so "Open in another app" can list the browsers that are not us. -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <category android:name="android.intent.category.BROWSABLE" />
+            <data android:scheme="https" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <category android:name="android.intent.category.BROWSABLE" />
+            <data android:scheme="http" />
+        </intent>
+    </queries>
+
+    <application
+        android:name=".SiteAppApplication"
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:networkSecurityConfig="@xml/network_security_config"
+        android:theme="@style/Theme.SiteApp">
+
+        <activity
+            android:name=".LauncherActivity"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:launchMode="singleTop">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!--
+          Files a WebView cannot draw - PDFs above all - shown here instead of
+          being dropped in Downloads for the user to go looking for.
+        -->
+        <activity
+            android:name=".FileViewerActivity"
+            android:exported="true"
+            android:label="@string/viewer_label"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|uiMode|density">
+            <!-- Share a PDF from any other app and this is one of the targets. -->
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="application/pdf" />
+                <data android:mimeType="image/*" />
+            </intent-filter>
+            <!-- And tapping a PDF in a file manager can open it here. -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:mimeType="application/pdf" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:scheme="content" />
+                <data android:scheme="file" />
+                <data android:mimeType="application/pdf" />
+            </intent-filter>
+        </activity>
+
+        <!--
+          Sharing a viewed file with another app. Scoped to the viewer's own
+          cache folder by res/xml/file_paths.xml - nothing else is reachable.
+        -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.files"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+
+        <!--
+          The browser. Registered the way a browser is - VIEW on http and https,
+          plus CATEGORY_APP_BROWSER - so this can be the phone's default and
+          links from other apps land here. Its own task, because a browser you
+          opened from a link should not sit on top of the launcher.
+        -->
+        <activity
+            android:name=".BrowserActivity"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:launchMode="singleTask"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|uiMode|density">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="http" />
+                <data android:scheme="https" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.APP_BROWSER" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.WEB_SEARCH" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+            <!-- A link shared from another app opens as a page here. -->
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+        </activity>
+
+        <!--
+          Each installed site-app runs in one of these slots. A slot is its own
+          OS process, which is what makes cookies, localStorage and caches
+          genuinely separate: WebView.setDataDirectorySuffix() is per process.
+          A distinct taskAffinity gives each one its own card in the task
+          switcher, so a site-app looks like its own program rather than a page
+          inside this one.
+        -->
+        <activity android:name=".Slot0" android:process=":s0" android:taskAffinity="com.siteapp.mobile.s0"
+            android:exported="true" android:launchMode="singleTask" android:theme="@style/Theme.SiteApp.Immersive"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|uiMode|density" />
+        <activity android:name=".Slot1" android:process=":s1" android:taskAffinity="com.siteapp.mobile.s1"
+            android:exported="true" android:launchMode="singleTask" android:theme="@style/Theme.SiteApp.Immersive"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|uiMode|density" />
+        <activity android:name=".Slot2" android:process=":s2" android:taskAffinity="com.siteapp.mobile.s2"
+            android:exported="true" android:launchMode="singleTask" android:theme="@style/Theme.SiteApp.Immersive"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|uiMode|density" />
+        <activity android:name=".Slot3" android:process=":s3" android:taskAffinity="com.siteapp.mobile.s3"
+            android:exported="true" android:launchMode="singleTask" android:theme="@style/Theme.SiteApp.Immersive"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|uiMode|density" />
+        <activity android:name=".Slot4" android:process=":s4" android:taskAffinity="com.siteapp.mobile.s4"
+            android:exported="true" android:launchMode="singleTask" android:theme="@style/Theme.SiteApp.Immersive"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|uiMode|density" />
+        <activity android:name=".Slot5" android:process=":s5" android:taskAffinity="com.siteapp.mobile.s5"
+            android:exported="true" android:launchMode="singleTask" android:theme="@style/Theme.SiteApp.Immersive"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|uiMode|density" />
+        <activity android:name=".Slot6" android:process=":s6" android:taskAffinity="com.siteapp.mobile.s6"
+            android:exported="true" android:launchMode="singleTask" android:theme="@style/Theme.SiteApp.Immersive"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|uiMode|density" />
+        <activity android:name=".Slot7" android:process=":s7" android:taskAffinity="com.siteapp.mobile.s7"
+            android:exported="true" android:launchMode="singleTask" android:theme="@style/Theme.SiteApp.Immersive"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|uiMode|density" />
+        <!--
+          A one-cell widget is how a site-app gets a home-screen icon with no
+          launcher badge on it; pinned shortcuts are always badged.
+        -->
+        <receiver
+            android:name=".SiteAppWidget"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/site_app_widget_info" />
+        </receiver>
+
+        <receiver
+            android:name=".WidgetPinnedReceiver"
+            android:exported="false" />
+    </application>
+</manifest>

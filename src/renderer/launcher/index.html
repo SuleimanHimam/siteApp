@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:"
+    />
+    <title>Program Launcher</title>
+    <link rel="stylesheet" href="../shared/theme.css" />
+    <link rel="stylesheet" href="launcher.css" />
+  </head>
+  <body class="chrome">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="logo" viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="3" y="4.5" width="13" height="10" rx="2.2" />
+          <rect x="9" y="11" width="12" height="9" rx="2.2" />
+          <path d="M13.6 17.4l3.6-3.6" />
+          <path d="M17.2 13.8h-2.4" />
+          <path d="M17.2 13.8v2.4" />
+        </svg>
+        <div>
+          <h1>Program Launcher</h1>
+          <p id="subtitle">Your installed site-apps</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="search-wrap">
+          <svg viewBox="0 0 24 24" class="search-icon">
+            <circle cx="11" cy="11" r="6.5" />
+            <path d="M16 16l4.5 4.5" />
+          </svg>
+          <input id="search" class="search" type="search" placeholder="Search apps" aria-label="Search apps" />
+        </div>
+        <button class="btn" id="import" title="Install from a siteapp.config.json file">Import manifest</button>
+        <button class="btn btn-primary" id="new-app">
+          <svg viewBox="0 0 24 24" class="btn-icon"><path d="M12 5v14M5 12h14" /></svg>
+          <span>New app</span>
+        </button>
+      </div>
+    </header>
+
+    <nav class="filters" id="filters"></nav>
+
+    <main class="content scroll" id="content">
+      <div class="grid" id="grid"></div>
+
+      <section class="empty" id="empty" hidden>
+        <div class="empty-art" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <rect x="3" y="5" width="13" height="10" rx="2" />
+            <rect x="9" y="11" width="12" height="9" rx="2" />
+            <path d="M13.5 17.5l4-4" />
+          </svg>
+        </div>
+        <h2 id="empty-title">No apps installed yet</h2>
+        <p id="empty-body">
+          Open a site in browser mode and choose <strong>Install as App</strong>, or point SiteApp
+          straight at a URL.
+        </p>
+        <div class="empty-actions">
+          <button class="btn btn-primary" id="empty-new">Create your first app</button>
+          <button class="btn" id="empty-browse">Open browser</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Detail drawer for the selected app -->
+    <aside class="drawer" id="drawer" hidden aria-label="App details">
+      <div class="drawer-head">
+        <img id="d-icon" class="d-icon" alt="" />
+        <div class="d-titles">
+          <h2 id="d-name"></h2>
+          <button class="d-url" id="d-url" title="Open this URL in browser mode"></button>
+        </div>
+        <button class="icon-btn" id="d-close" title="Close">
+          <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" /></svg>
+        </button>
+      </div>
+
+      <div class="drawer-body scroll">
+        <div class="d-actions">
+          <button class="btn btn-primary" id="d-launch">Launch</button>
+          <button class="btn" id="d-edit">Settings</button>
+        </div>
+
+        <dl class="facts" id="d-facts"></dl>
+
+        <div class="d-section">
+          <h3>Permissions</h3>
+          <div class="chips" id="d-permissions"></div>
+        </div>
+
+        <div class="d-section" id="d-dev-section" hidden>
+          <h3>Project mode</h3>
+          <button class="btn" id="d-watch">Start live reload</button>
+          <p class="hint" id="d-watch-hint"></p>
+        </div>
+
+        <div class="d-section">
+          <h3>Storage</h3>
+          <div class="usage" id="d-usage"></div>
+          <div class="d-row">
+            <button class="btn" id="d-clear-cache">Clear offline cache</button>
+            <button class="btn" id="d-resync">Re-sync icon</button>
+          </div>
+          <div class="d-row">
+            <button class="btn" id="d-passwords">Saved passwords</button>
+          </div>
+        </div>
+
+        <div class="d-section">
+          <h3>Manage</h3>
+          <div class="d-row">
+            <button class="btn" id="d-export">Export manifest</button>
+            <button class="btn" id="d-reveal">Show files</button>
+          </div>
+          <button class="btn btn-danger full" id="d-uninstall">Uninstall</button>
+        </div>
+      </div>
+    </aside>
+
+    <div class="toast" id="toast" hidden></div>
+    <footer class="statusbar" id="statusbar"></footer>
+    <script src="launcher.js"></script>
+  </body>
+</html>

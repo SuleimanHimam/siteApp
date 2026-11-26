@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SiteApp</string>
+
+    <string name="empty_title">No site-apps yet</string>
+    <string name="empty_body">Tap + and paste a web address, or tap Browse and go looking. Either way SiteApp reads the site\'s own name and icon, then puts it on your home screen as its own app.</string>
+
+    <string name="add_title">Add a site</string>
+    <string name="add_confirm">Install</string>
+    <string name="url_hint">example.com</string>
+    <string name="permissions_label">Allow this app to use</string>
+    <string name="select_all">Select all</string>
+    <string name="clear_all">Clear all</string>
+    <string name="perm_notifications">Notifications</string>
+    <string name="perm_camera">Camera</string>
+    <string name="perm_microphone">Microphone</string>
+    <string name="perm_geolocation">Location</string>
+    <string name="perm_downloads">Downloads</string>
+    <string name="perm_external">Open links in a browser</string>
+    <string name="offline_label">Keep a copy for offline use</string>
+    <string name="permissions_note">Anything left unticked is denied outright — the site is never prompted.</string>
+
+    <string name="installing">Reading the site…</string>
+    <string name="installed">%1$s installed</string>
+    <string name="install_failed">Could not read that site.</string>
+    <string name="slots_full">All %1$d slots are in use. Uninstall one first.</string>
+
+    <string name="action_open">Open</string>
+    <string name="action_pin">Add to home screen</string>
+    <string name="action_pin_widget">Add to home screen, no badge</string>
+    <string name="widget_unsupported">This launcher will not place widgets. Use \"Add to home screen\" instead.</string>
+    <string name="action_uninstall">Uninstall</string>
+    <string name="pin_unsupported">This launcher does not accept pinned shortcuts.</string>
+    <string name="uninstall_title">Uninstall %1$s?</string>
+    <string name="uninstall_body">Its icon, cookies, logins and offline copy are all removed.</string>
+    <string name="uninstalled">%1$s uninstalled</string>
+
+    <string name="app_missing">That app is no longer installed.</string>
+    <string name="external_denied">This app is not allowed to open links elsewhere.</string>
+    <string name="downloads_denied">This app is not allowed to download files.</string>
+    <string name="no_browser">No app on this phone can open that link.</string>
+    <string name="no_app_for_link">No app on this phone can open that link.</string>
+
+    <string name="add_description">Add a site</string>
+
+    <plurals name="launches">
+        <item quantity="one">%d launch</item>
+        <item quantity="other">%d launches</item>
+    </plurals>
+    <!-- The browser -->
+    <string name="browse">Browse</string>
+    <string name="address_hint">Search or type an address</string>
+    <string name="browser_start_body">Search or type an address above. When you are on a site worth keeping, tap the install button and it becomes an app on your home screen.</string>
+    <string name="action_reload">Reload</string>
+    <string name="action_stop">Stop</string>
+    <string name="action_install_page">Install this site as an app</string>
+    <string name="action_more">More</string>
+    <string name="action_forward">Forward</string>
+    <string name="action_share">Share</string>
+    <string name="action_copy_link">Copy link</string>
+    <string name="action_open_elsewhere">Open in another app</string>
+    <string name="action_desktop_site">Desktop site</string>
+    <string name="action_mobile_site">Mobile site</string>
+    <string name="action_my_apps">My apps</string>
+    <string name="action_clear_browsing">Clear browsing data</string>
+    <string name="clear_title">Clear browsing data?</string>
+    <string name="clear_body">Cookies, storage, cache and history for browsing only. Installed apps keep their own sessions and are not touched.</string>
+    <string name="cleared">Browsing data cleared</string>
+    <string name="link_copied">Link copied</string>
+    <string name="nothing_to_install">Open a site first, then install it.</string>
+    <string name="name_hint">Name (optional)</string>
+    <string name="downloading">Downloading %1$s…</string>
+    <string name="download_unsupported">This phone cannot download that file.</string>
+    <string name="ask_capture">%1$s wants to use your camera or microphone.</string>
+    <string name="ask_location">%1$s wants to know your location.</string>
+    <string name="allow">Allow</string>
+    <!-- Printing and the file viewer -->
+    <string name="viewer_label">SiteApp Viewer</string>
+    <string name="action_print">Print</string>
+    <string name="action_save">Save to Downloads</string>
+    <string name="viewer_opening">Opening…</string>
+    <string name="viewer_untitled">Document</string>
+    <string name="viewer_failed">This file could not be opened.</string>
+    <string name="viewer_cannot_show">%1$s cannot be shown here. Choose an app to open or share it with.</string>
+    <string name="viewer_preparing">Preparing the file…</string>
+    <string name="viewer_not_a_pdf">This does not look like a PDF.</string>
+    <string name="viewer_saved">Saved %1$s to Downloads</string>
+    <string name="viewer_save_failed">It could not be saved to Downloads.</string>
+    <plurals name="viewer_pages">
+        <item quantity="one">%d page</item>
+        <item quantity="other">%d pages</item>
+    </plurals>
+
+    <!-- Sign-in details -->
+    <string name="sign_in_label">Sign in</string>
+    <string name="sign_in_user">Username (optional)</string>
+    <string name="sign_in_pass">Password (optional)</string>
+    <string name="sign_in_auto">Sign in automatically when it opens</string>
+    <string name="sign_in_note">Filled into the site\'s own login form. Encrypted by this phone and kept inside the app — it never goes into the manifest.</string>
+    <string name="sign_in_saved">Sign-in details saved</string>
+    <string name="sign_in_kept">Saved — leave blank to keep it</string>
+    <string name="action_sign_in">Sign-in details</string>
+
+    <!-- Saved passwords -->
+    <string name="password_save">Save the password for %1$s?\n\n%2$s</string>
+    <string name="password_update">Update the saved password for %1$s?\n\n%2$s</string>
+    <string name="password_save_confirm">Save</string>
+    <string name="password_not_now">Not now</string>
+    <string name="password_never">Never here</string>
+    <string name="password_no_keystore">This phone would not encrypt the password, so it was not saved.</string>
+    <string name="action_forget_passwords">Forget saved passwords</string>
+    <string name="passwords_forgotten">Saved passwords forgotten</string>
+    <string name="passwords_none">Nothing is saved for this app.</string>
+    <string name="always_allow">Always allow</string>
+    <string name="ask_leave_app">Open this link in another app?\n\n%1$s</string>
+    <string name="deny">Deny</string>
+</resources>

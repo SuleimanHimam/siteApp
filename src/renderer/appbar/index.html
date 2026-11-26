@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:" />
+    <title>App bar</title>
+    <link rel="stylesheet" href="../shared/theme.css" />
+    <link rel="stylesheet" href="appbar.css" />
+  </head>
+  <body class="chrome">
+    <div class="bar">
+      <div class="nav">
+        <button class="icon-btn" id="back" title="Back" disabled>
+          <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" /></svg>
+        </button>
+        <button class="icon-btn" id="forward" title="Forward" disabled>
+          <svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" /></svg>
+        </button>
+        <button class="icon-btn" id="reload" title="Reload">
+          <svg viewBox="0 0 24 24" id="reload-icon">
+            <path d="M20 11a8 8 0 1 0-.6 4" />
+            <path d="M20 5v6h-6" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="identity">
+        <span class="name" id="name"></span>
+        <span class="sep" id="sep" hidden>/</span>
+        <span class="url" id="url"></span>
+      </div>
+
+      <div class="actions">
+        <span class="badge dev" id="dev" hidden>DEV</span>
+        <button class="icon-btn" id="home" title="Back to start page">
+          <svg viewBox="0 0 24 24"><path d="M4 10.5L12 4l8 6.5V19a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z" /></svg>
+        </button>
+        <button class="icon-btn" id="external" title="Open in your browser" hidden>
+          <svg viewBox="0 0 24 24">
+            <path d="M14 4h6v6" />
+            <path d="M20 4l-8 8" />
+            <path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" />
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div class="progress" id="progress" hidden></div>
+    <script src="appbar.js"></script>
+  </body>
+</html>
